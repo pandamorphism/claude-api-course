@@ -2,19 +2,24 @@ import { Effect, Layer } from "effect"
 import { Claude, DEFAULT_MODEL, textOf } from "../claude.js"
 import { Grader, GraderError } from "../eval.js"
 import { decodeGradeResult, GradeResultJsonSchema, TestCase } from "../model.js"
+import { ShopFacts } from "../shopFacts.js"
 
 export class ModelGrader {
   static readonly makeModelGrader: Effect.Effect<
     Grader["Service"],
     never,
-    Claude
+    Claude | ShopFacts
   > = Effect.gen(function* () {
     const claude = yield* Claude
+    const shopFacts = yield* ShopFacts
     const grade = Effect.fn("modelGrader.grade")(
       function* (testCase: TestCase, output: string) {
         const prompt = `
           Customer request: ${testCase.question}
           Model Response: ${output}
+
+          Shop Facts:
+          ${shopFacts}
 
           Criterias of grading:
           - The response should be relevant to the customer request
@@ -47,5 +52,6 @@ export class ModelGrader {
       grade
     }
   })
+
   static readonly layer = Layer.effect(Grader, ModelGrader.makeModelGrader)
 }

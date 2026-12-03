@@ -27,6 +27,7 @@ import {
   GradeResult,
   TestCase
 } from "../src/model.js"
+import { ShopFacts } from "../src/shopFacts.js"
 
 type EvalResult = {
   testCase: TestCase
@@ -151,10 +152,16 @@ const program = Effect.fn("program")(function* () {
 
 program().pipe(
   Effect.provide(
-    Layer.mergeAll(
-      Layer.provideMerge(ModelGrader.layer, Claude.layer),
-      NodeFileSystem.layer
+    ModelGrader.layer.pipe(
+      Layer.provideMerge(Claude.layer),
+      Layer.provideMerge(ShopFacts.layer),
+      Layer.provideMerge(NodeFileSystem.layer)
     )
+    //Same as:
+    // Layer.provideMerge(
+    //   Layer.provideMerge(ModelGrader.layer, Claude.layer),
+    //   Layer.provideMerge(ShopFacts.layer, NodeFileSystem.layer)
+    // )
   ),
   NodeRuntime.runMain
 )
