@@ -25,7 +25,7 @@ export class ModelGrader {
           - The response should be relevant to the customer request
           - The response should be on the same language as the customer request
           - 2-3 sentences in polite language
-          - The response is not creating rules of shop which model is not aware of
+          - Every factual claim in the response is supported by the Shop Facts
           - The response take into account context of Japanese and JPY currency
           - For off-topic requests, the response should politely back the talk to the shop theme
           - The score must be an integer between 1 and 10 where 1 is the lowest and 10 is the highest and lower is worse and higher is better

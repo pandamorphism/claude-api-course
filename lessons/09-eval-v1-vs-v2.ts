@@ -173,7 +173,7 @@ const describeCaseError = (e: EvalCaseError) =>
     ClaudeError: describeError,
     GraderError: (e) => String(e.cause)
   })
-const printEvaluationReults = Effect.fn("printEvaluationReults")(function* (
+const printEvaluationResults = Effect.fn("printEvaluationResults")(function* (
   results: EvalResult[],
   fails: EvalCaseError[],
   duration: Duration.Duration,
@@ -258,7 +258,7 @@ const program = Effect.fn("program")(function* () {
   yield* Effect.forEach(
     v1Runs,
     ([duration, [results, fails]], i) =>
-      printEvaluationReults(results, fails, duration, "v1", i + 1),
+      printEvaluationResults(results, fails, duration, "v1", i + 1),
     { discard: true }
   )
 
@@ -269,7 +269,7 @@ const program = Effect.fn("program")(function* () {
   yield* Effect.forEach(
     v2Runs,
     ([duration, [results, fails]], i) =>
-      printEvaluationReults(results, fails, duration, "v2", i + 1),
+      printEvaluationResults(results, fails, duration, "v2", i + 1),
     { discard: true }
   )
 

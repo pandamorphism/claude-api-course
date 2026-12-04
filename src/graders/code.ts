@@ -56,6 +56,13 @@ export class CodeGrader {
 }
 /*
    output must be 2-3 sentences
+
+   Known limitation: sentences are split only on ". " (English) or "。"
+   (Japanese). English sentences ending in "?" or "!", and Japanese ones ending
+   in "！" or "？", are not counted as separate sentences. Neither is an English
+   sentence followed by a newline instead of a space. The split on ". " (not ".")
+   is deliberate: it keeps dots inside emails and URLs (dummy-shop@test.com)
+   from counting as sentence ends.
 */
 const sentencesRule = (output: string, separator: ". " | "。") => {
   const sentences = output.split(separator).filter((s) => s.trim().length > 0)
