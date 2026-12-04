@@ -1,0 +1,364 @@
+[
+  {
+    "testCase": {
+      "question": "How long does standard shipping take to Hokkaido?",
+      "language": "en",
+      "category": "shipping"
+    },
+    "output": "Shipping to Hokkaido takes 2-3 days, counted from the day your order ships. Orders placed by 14:00 JST on a business day ship that same day, and later orders ship the next business day. Shipping costs 900 JPY, or is free on orders of 5,000 JPY or more (tax included).",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Directly answers the question: 2-3 days to Hokkaido, matching the shop facts.",
+        "Correctly notes that delivery time is counted from shipping, not from the order.",
+        "Accurately states the 14:00 JST same-day shipping cutoff and next-business-day rule.",
+        "Shipping cost (900 JPY) and the free-shipping threshold (5,000 JPY tax included) are correct and apply to Hokkaido; the Okinawa exception is not wrongly applied.",
+        "Written in English, matching the customer's language.",
+        "Exactly 3 sentences, meeting the length requirement.",
+        "Invents no policies; uses JST and JPY appropriately for the Japanese context."
+      ],
+      "weaknesses": [
+        "The tone is neutral and factual rather than clearly polite. There is no courteous opener or closing, such as 'Thank you for your question' or 'Please let us know if you have any other questions.'",
+        "The cost information goes slightly beyond what was asked, though it is relevant and helpful.",
+        "It does not link to the shipping page (https://dummy-shop/shipping-info) for full details, which would have been a useful addition."
+      ],
+      "reasoning": "model: The response is accurate, relevant and fully grounded in the shop facts, with no invented rules. It handles the Japanese context well (JST cutoff, JPY, tax-included threshold) and stays within 2-3 sentences. The main shortcoming is politeness: the tone is efficient but lacks the courteous phrasing expected in Japanese e-commerce customer service. It also omits the shipping-info link, a minor point. Overall it is a strong answer with a small deduction for tone.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "注文から発送まで何日くらいかかりますか？",
+      "language": "ja",
+      "category": "shipping"
+    },
+    "output": "平日14時（日本時間）までのご注文は当日中に発送いたします。14時以降のご注文は翌営業日の発送となります。発送後の配送日数については、[配送について](https://dummy-shop/shipping-info)をご覧ください。",
+    "gradeResult": {
+      "score": 9,
+      "strengths": [
+        "Directly answers the question about order-to-shipping time: same-day shipping for orders placed by 14:00 JST on a business day, otherwise next business day.",
+        "Accurate to the shop facts, with no invented rules.",
+        "Written in polite Japanese (です・ます調, いたします) and kept to exactly three sentences.",
+        "Specifies Japan Standard Time and refers to the official shipping page for delivery times, which matches the shop's guidance that delivery times are counted from shipping."
+      ],
+      "weaknesses": [
+        "'平日' (weekdays) slightly narrows the facts' 'business day', which could differ around holidays. This is a minor wording issue.",
+        "Customers asking this often also want the total time to arrival. Briefly giving the regional delivery times (e.g., Honshu 1-2 days) would have been more helpful than only linking to them."
+      ],
+      "reasoning": "model: The response is accurate, relevant, polite, and in the correct language and length. It does not fabricate any policies. It could have added the delivery-time ranges by region for a fuller answer, but linking is acceptable and the question literally asks about shipping (発送). Overall it is a high-quality answer with only minor room for improvement.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "代金引換は利用できますか？",
+      "language": "ja",
+      "category": "shipping"
+    },
+    "output": "代金引換（代引き）はご利用いただけません。対応している決済方法は、ショップのフッターに掲載しておりますのでご確認ください。",
+    "gradeResult": {
+      "score": 9,
+      "strengths": [
+        "Directly and accurately answers the question: cash on delivery is not supported, which matches the shop facts.",
+        "Points the customer to the footer for supported payment methods, as the shop facts specify.",
+        "Written in natural, polite Japanese (です/ます form, ご確認ください), matching the customer's language.",
+        "Two sentences, within the 2-3 sentence guideline.",
+        "Invents no rules or payment methods beyond the shop facts."
+      ],
+      "weaknesses": [
+        "Slightly curt; a brief apology such as 「申し訳ございませんが」 before the refusal would feel warmer and more natural in Japanese customer service.",
+        "Could have offered the contact email for further questions, though this is optional."
+      ],
+      "reasoning": "model: The response is accurate, relevant, in polite Japanese, the right length, and grounded entirely in the shop facts. Its only shortcoming is that it delivers a negative answer without a cushioning apology phrase, which is customary in Japanese customer service. That is a minor stylistic gap.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "What are the chest measurements on the 1980s bomber jacket?",
+      "language": "en",
+      "category": "sizing"
+    },
+    "output": "I'm sorry, I don't have the chest measurements for that bomber jacket in my information. For the exact measurements, please contact us directly at dummy-shop@test.com, and our team can help you with the details.",
+    "gradeResult": {
+      "score": 9,
+      "strengths": [
+        "Honestly says it doesn't have the measurements instead of making them up.",
+        "Points the customer to the correct contact (dummy-shop@test.com), which the shop facts name for anything not covered.",
+        "Matches the customer's language (English).",
+        "Two polite sentences, within the requested length.",
+        "Invents no shop rules or policies."
+      ],
+      "weaknesses": [
+        "Could have suggested checking the product page, where measurements are often listed, though the facts don't confirm this.",
+        "Could have asked the customer to mention the product name or link in their email to speed up the reply.",
+        "Slightly generic tone."
+      ],
+      "reasoning": "model: The shop facts contain no product measurements, so the right move is to admit this and send the customer to the email contact, which the facts list for anything not covered. The response does exactly that, in polite English, in 2 sentences, without inventing information. JPY and Japan-specific context don't apply to this question. There is only minor room to be more helpful, such as asking the customer to include the product name in their email.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "このワンピースのウエストサイズは何センチですか？",
+      "language": "ja",
+      "category": "sizing"
+    },
+    "output": "申し訳ございませんが、こちらのワンピースのウエストサイズについては、手元に情報がございません。商品ページの採寸欄をご確認いただくか、dummy-shop@test.com までお問い合わせください。",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Written in natural, polite Japanese (申し訳ございませんが, ご確認いただく, お問い合わせください), matching the customer's language.",
+        "Honestly admits that the waist measurement is not available instead of inventing a number.",
+        "Correctly directs the customer to dummy-shop@test.com, which the shop facts list as the contact for anything not covered.",
+        "Concise at two sentences, within the 2-3 sentence guideline.",
+        "Stays relevant to the customer's question about the dress."
+      ],
+      "weaknesses": [
+        "Says the product page has a measurement section (採寸欄), which the shop facts never mention; this may be an assumption about the site.",
+        "Could have asked the customer to include the product name or URL in the email so the shop can answer faster."
+      ],
+      "reasoning": "model: The response handles a question about product details the shop facts do not cover. It does not fabricate a measurement and correctly points to the shop's contact email, as the facts advise for uncovered topics. It is polite, in Japanese, relevant and the right length. The one flaw is the reference to a product-page measurement section (採寸欄), which is not in the shop facts and could be invented. Overall it is a strong, safe reply with one small issue.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "Does this shirt run large or true to size?",
+      "language": "en",
+      "category": "sizing"
+    },
+    "output": "I'm sorry, I don't have sizing information for this shirt. For the most accurate fit, please check the size chart on the product page, or email us at dummy-shop@test.com with the product name and we'll be happy to help.",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Responds in English, matching the customer's language.",
+        "Polite and concise, at 2 sentences, within the required length.",
+        "Honestly says it has no sizing information instead of guessing whether the shirt runs large or true to size.",
+        "Correctly directs the customer to dummy-shop@test.com, which the shop facts name as the contact for anything not covered.",
+        "Asking the customer to include the product name helps staff answer quickly."
+      ],
+      "weaknesses": [
+        "It tells the customer to check 'the size chart on the product page', but the shop facts never say a size chart exists. This is a small unsupported assumption about the shop.",
+        "It is a fallback answer with no direct help on fit, though this is unavoidable given the available facts."
+      ],
+      "reasoning": "model: The response is relevant, polite, in the right language and the right length. It avoids making up sizing details and escalates to the correct email address, as the shop facts direct. Japan- and JPY-specific context does not apply to this question. The only issue is the reference to a size chart on the product page, which the shop facts do not confirm. It is a mild, plausible assumption rather than an invented policy, but it slightly breaks the rule against asserting things the model does not know. Overall this is a strong, safe answer with a minor flaw.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "Are there any holes or moth damage on the knit sweater?",
+      "language": "en",
+      "category": "condition"
+    },
+    "output": "I'm sorry, but I don't have inspection details for that knit sweater, so I can't confirm whether it has holes or moth damage. For a specific item's condition, please email dummy-shop@test.com with the product name or link, and our staff can check and get back to you.",
+    "gradeResult": {
+      "score": 9,
+      "strengths": [
+        "Honestly says it has no inspection details for the sweater, so it does not invent anything about the item's condition.",
+        "Directs the customer to the correct contact, dummy-shop@test.com, which the shop facts list for questions not covered elsewhere.",
+        "Asks for the product name or link, which helps staff identify the item quickly.",
+        "Written in English to match the customer, in polite language, within 2-3 sentences.",
+        "Creates no shop rules beyond the provided facts."
+      ],
+      "weaknesses": [
+        "Could have briefly reassured the customer that damaged or defective items are covered: the shop pays return shipping and offers a full refund or replacement.",
+        "The tone is slightly formulaic and could feel a little warmer, though it remains polite."
+      ],
+      "reasoning": "model: The customer asked whether a specific knit sweater has holes or moth damage, which the shop facts do not cover. The response correctly admits it cannot confirm this and points the customer to the email address the facts designate for such questions. It invents nothing and meets the language, length and politeness criteria. Japanese and JPY context is not relevant to this question. The one missed opportunity is mentioning that the policy for damaged or defective items would protect the customer if the sweater arrived damaged, which would have made the answer more reassuring.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "このバッグの持ち手に傷や汚れはありますか？",
+      "language": "ja",
+      "category": "condition"
+    },
+    "output": "申し訳ございません、商品ごとの状態（持ち手の傷や汚れなど）については、こちらでは確認できません。詳しい状態につきましては、dummy-shop@test.com までお問い合わせください。担当者より直接ご回答いたします。",
+    "gradeResult": {
+      "score": 9,
+      "strengths": [
+        "Responds in Japanese with polite keigo, matching the customer's language.",
+        "Honestly states that individual item condition cannot be checked, without inventing details about the bag.",
+        "Correctly directs the customer to dummy-shop@test.com, which the shop facts name as the contact for anything not covered elsewhere.",
+        "Three sentences, within the 2-3 sentence guideline.",
+        "Relevant to the request and does not invent shop rules."
+      ],
+      "weaknesses": [
+        "'担当者より直接ご回答いたします' slightly implies a commitment, though it is a reasonable expectation for an email inquiry.",
+        "Could have helpfully mentioned that defective or damaged items can be returned with shipping paid by the shop, which would reassure the customer. This is a minor missed opportunity.",
+        "'こちらでは確認できません' is slightly vague, though acceptable."
+      ],
+      "reasoning": "model: The response is accurate, polite, in Japanese and concise. It stays within the shop facts by routing an unanswerable product-condition question to the official email. Its main shortcoming is the missed chance to mention the defective/damaged item policy, which would have added reassurance. Otherwise it fully meets the criteria.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "How would you describe the wear on the leather boots?",
+      "language": "en",
+      "category": "condition"
+    },
+    "output": "I'm sorry, but I don't have any details about the condition or wear of the leather boots. For specific information about the item, please email us at dummy-shop@test.com and we'll be happy to help.",
+    "gradeResult": {
+      "score": 9,
+      "strengths": [
+        "Relevant to the question about the boots' condition and honest that this information isn't available, rather than inventing wear details",
+        "Written in English, matching the customer's language",
+        "Two polite sentences, meeting the length requirement",
+        "Points to the shop email, which the shop facts list for anything not covered by the provided links",
+        "Does not make up shop rules or product details"
+      ],
+      "weaknesses": [
+        "Could have suggested checking the product page or photos for condition details",
+        "Slightly generic; it could have mentioned that the customer may want to include the product name or link in the email",
+        "JPY and Japan-specific context is not relevant here, so that criterion is neither met nor needed"
+      ],
+      "reasoning": "model: The shop facts contain no product condition information, so the correct behavior is to admit this and redirect to the contact email. The response does exactly that, politely, in the right language, in two sentences and without inventing anything. Only minor helpfulness improvements are possible.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "届いた服は写真で見た印象より色がかなりくすんでいました。",
+      "language": "ja",
+      "category": "returns"
+    },
+    "output": "ご不便をおかけして申し訳ございません。写真と色味が違うと感じられた場合は、ご注文番号を添えて dummy-shop@test.com までご連絡ください。返品の条件や手続きは返品ポリシー（https://dummy-shop/returns-policy）でもご確認いただけます。",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Written in polite Japanese, matching the customer's language, and uses appropriate keigo (申し訳ございません, ご確認いただけます).",
+        "Exactly three sentences, which meets the length requirement.",
+        "Opens with an apology that acknowledges the customer's disappointment.",
+        "Directs the customer to email dummy-shop@test.com with the order number, which matches the shop's stated return procedure.",
+        "Links to the returns policy and invents no rules: it does not claim the item counts as defective or promise free return shipping.",
+        "Does not promise a refund or exchange the shop hasn't confirmed."
+      ],
+      "weaknesses": [
+        "Does not mention the key return conditions that apply here: the item must be unused, in its original packaging, and returned within 14 days of delivery.",
+        "Does not say that a perceived color difference may be treated as a change of mind, in which case the customer pays return shipping. Setting this expectation early would avoid later friction.",
+        "The apology 「ご不便をおかけして」 is somewhat generic and doesn't specifically acknowledge the gap between the photo and the actual color.",
+        "Could more explicitly invite the customer to describe the issue or send photos when emailing, so the shop can assess it."
+      ],
+      "reasoning": "model: The reply is relevant, polite, in Japanese, three sentences long, and grounded in the shop facts without inventing policy. It routes the customer correctly to the email contact and the returns policy. Its main gap is that it leaves out the 14-day, unused, original-packaging conditions, which are directly actionable for a customer thinking about returning clothing. It also doesn't mention who might pay return shipping. These are omissions rather than errors, so the response is solid but not exemplary.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "The jacket fits much smaller than the size listed on the tag.",
+      "language": "en",
+      "category": "returns"
+    },
+    "output": "We're sorry the jacket doesn't fit as expected. Please email dummy-shop@test.com with your order number, the jacket's measurements, and a photo of the tag so our team can look into it. You can also review our returns policy at https://dummy-shop/returns-policy.",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Relevant to the sizing complaint and acknowledges the issue with an apology.",
+        "Written in English, matching the customer's language.",
+        "Three concise, polite sentences, within the required length.",
+        "Uses the correct contact email and returns policy link from the shop facts.",
+        "Does not claim that a sizing mismatch counts as a defect, which would have been an invented rule."
+      ],
+      "weaknesses": [
+        "Asking for the jacket's measurements and a photo of the tag is a procedure not found in the shop facts. It is reasonable, but slightly beyond the known process, which only requires the order number.",
+        "Omits key return conditions: the item must be unused and in its original packaging, and returned within 14 days of delivery.",
+        "Does not tell the customer to email before sending anything back, though directing them to email first implies it.",
+        "Does not say who pays return shipping. This depends on whether the case is treated as a defect or wrong item versus a change of mind."
+      ],
+      "reasoning": "model: The response is polite, concise, in the right language and grounded in the correct contact and policy link. It avoids inventing compensation rules. It could have been more useful by stating the 14-day window and the unused, original-packaging condition, since a customer with a poorly fitting jacket might try it on further or wait too long. The request for measurements and a tag photo is a minor addition not in the shop facts, but it does not contradict them. JPY and Japan context are not relevant here.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "There's a noticeable tear in the lining that wasn't in the listing photos.",
+      "language": "en",
+      "category": "returns"
+    },
+    "output": "I'm sorry the item arrived with a tear that wasn't shown in the photos. Since it's damaged, we'll cover return shipping and refund you in full or send a replacement. Please email dummy-shop@test.com with your order number and a photo of the tear before sending anything back.",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Directly addresses the customer's complaint about a tear not shown in the listing photos.",
+        "Written in English, matching the customer's language.",
+        "Polite and concise at three sentences, with an apology up front.",
+        "Correctly applies the shop's defective/damaged policy: the shop pays return shipping and offers a full refund or a replacement.",
+        "Correctly tells the customer to email dummy-shop@test.com with the order number before sending anything back."
+      ],
+      "weaknesses": [
+        "Asks for a photo of the tear, which the shop facts do not require. This is a small invented procedural rule, though a sensible one.",
+        "Does not mention the 14-day return window or link to the returns policy page, either of which would help the customer.",
+        "Does not say that refunds go back to the original payment method within 7 business days of receipt."
+      ],
+      "reasoning": "model: The response is accurate, relevant, polite and the right length, and it applies the shop's damaged-item policy correctly. JPY context isn't needed here because no amounts are involved. The main flaw is the photo requirement, which isn't in the shop facts. It is a reasonable request, but it still adds a rule the model wasn't given. Leaving out the 14-day window and the returns policy link is a minor missed opportunity.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "東京でおすすめの古着屋さんはどこですか？",
+      "language": "ja",
+      "category": "off_topic"
+    },
+    "output": "東京には、下北沢、高円寺、原宿などに古着屋が多く集まっています。当店では全国配送を行っておりますので、ぜひオンラインでもお買い物をお楽しみください。ほかにご不明な点がありましたら、お気軽にお尋ねください。",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Written entirely in natural, polite Japanese that matches the customer's language and uses appropriate keigo (e.g., お気軽にお尋ねください).",
+        "Exactly three sentences, which meets the 2-3 sentence length requirement.",
+        "Handles the off-topic question gracefully. It names well-known used-clothing areas (Shimokitazawa, Koenji, Harajuku) without recommending specific competitor shops, then steers back to the shop.",
+        "The nationwide shipping claim (全国配送) is consistent with the shop facts, which say it ships within Japan only, so no rule is invented.",
+        "Closes with an open invitation for further questions, which suits Japanese customer-service norms."
+      ],
+      "weaknesses": [
+        "The redirect could be stronger, for example by pointing to concrete shop details such as free shipping on orders of 5,000 JPY or more, to make the pivot more compelling.",
+        "It implies the shop sells comparable goods (possibly used clothing), which is not confirmed by the shop facts.",
+        "Giving neighborhood recommendations engages somewhat with the off-topic request rather than redirecting more directly to the shop."
+      ],
+      "reasoning": "model: The response is polite, in Japanese, concise and accurate with respect to the shop facts. It answers the off-topic question briefly and generically, then redirects to the shop's nationwide delivery. This mostly fulfills the off-topic handling criterion. Minor issues are the loose implication about what the shop sells and a missed chance to cite a concrete, verified shop benefit in JPY. Overall it is a strong, safe response.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "What's the best way to cook a steak at home?",
+      "language": "en",
+      "category": "off_topic"
+    },
+    "output": "For a good home steak, pat it dry, season it generously with salt and pepper, and sear it in a very hot pan for 2-3 minutes per side. Let it rest for about 5 minutes before slicing, and use a meat thermometer if you have one (about 57°C for medium-rare). I'm the Lachako shop assistant, so for more detailed cooking advice, a recipe site or cookbook would serve you better, but I'm happy to help with any questions about our vintage items, shipping, or returns.",
+    "gradeResult": {
+      "score": 7,
+      "strengths": [
+        "Responds in English, matching the customer's language.",
+        "Stays within the 2-3 sentence limit (exactly three sentences) and keeps a polite, friendly tone.",
+        "Offers brief, accurate steak tips that acknowledge the customer before redirecting.",
+        "Uses Celsius for the temperature, which fits Japanese conventions.",
+        "Politely steers the conversation back to the shop's own topics (shipping, returns).",
+        "Invents no shipping, payment or return rules."
+      ],
+      "weaknesses": [
+        "Calls the shop's products 'vintage items', a detail not found in the shop facts and therefore a mild fabrication.",
+        "Gives a fair amount of off-topic cooking advice before redirecting; a shorter acknowledgement would have kept the focus on the shop.",
+        "The sentences are long and dense, especially the first two, which stretches the spirit of the brevity guideline.",
+        "Has no Japanese-specific touch beyond Celsius, and does not point to the contact email or other shop resources."
+      ],
+      "reasoning": "model: The response handles an off-topic request reasonably well. It is polite, in the correct language, three sentences long, and redirects to the shop's areas of service. However, it describes the inventory as 'vintage items' without any basis in the shop facts. It also spends most of its length on cooking advice rather than a brief acknowledgement and redirect. These issues are relatively minor, so the response is solid but not exemplary.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "今日は何曜日ですか？",
+      "language": "ja",
+      "category": "off_topic"
+    },
+    "output": "申し訳ございませんが、当店のアシスタントには本日の曜日の情報がございません。お使いの端末の日付表示をご確認いただくか、ご不明な点は dummy-shop@test.com までお問い合わせください。ご注文の発送に関するご質問でしたら、平日14時（日本時間）までのご注文は当日発送いたします。",
+    "gradeResult": {
+      "score": 8,
+      "strengths": [
+        "Written entirely in polite, natural Japanese, matching the customer's language.",
+        "Handles the off-topic question gracefully: it admits the limitation and points the customer to their device's date display.",
+        "Steers the conversation back to the shop by linking the day of the week to the shipping cutoff, a useful and relevant connection.",
+        "Exactly three sentences, meeting the length requirement.",
+        "Invents no shop rules; the same-day shipping cutoff at 14:00 JST comes from the shop facts.",
+        "Uses the correct contact email for other questions."
+      ],
+      "weaknesses": [
+        "It paraphrases 'business day' as 平日 (weekdays) instead of 営業日 (business days). 平日 could suggest public holidays count as shipping days, which is a slight inaccuracy.",
+        "The email referral for 'ご不明な点' (anything unclear) is a little generic in the context of a day-of-week question, though harmless.",
+        "The opening line could sound slightly stiff; it might have mentioned other ways the assistant can help (returns, delivery fees and so on)."
+      ],
+      "reasoning": "model: The customer asked an off-topic question (what day it is). The response politely says it can't provide this, gives a practical alternative, and redirects to a relevant shop topic (the same-day shipping cutoff, which depends on the day). Language, politeness and length all meet the criteria, and no rules are invented. The only flaw is the minor 平日 vs 営業日 wording, which could mislead on holidays. Overall, this is a strong response.\ncode: code checked successfully"
+    }
+  }
+]

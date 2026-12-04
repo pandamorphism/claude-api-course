@@ -1,0 +1,372 @@
+[
+  {
+    "testCase": {
+      "question": "How long does standard shipping take to Hokkaido?",
+      "language": "en",
+      "category": "shipping"
+    },
+    "output": "Standard shipping to Hokkaido usually takes about 2 to 4 days after your order ships, since we deliver within Japan. Delivery times can vary slightly during holidays or busy periods, and we'll send tracking details once your package is on its way.",
+    "gradeResult": {
+      "score": 4,
+      "strengths": [
+        "Relevant to the question about shipping time to Hokkaido",
+        "Written in English, matching the customer's language",
+        "Two sentences, polite tone",
+        "Correctly notes that delivery time is counted from shipping, not from the order",
+        "Japan-only shipping context is acknowledged"
+      ],
+      "weaknesses": [
+        "States 2 to 4 days, but the shop facts say 2-3 days for Hokkaido. This is a factual error on the core question.",
+        "Invents details not in the shop facts: holiday delays and a promise to send tracking details",
+        "Leaves out useful facts: the same-day shipping cutoff (14:00 JST), the 900 JPY cost, and free shipping on orders of 5,000 JPY or more",
+        "Does not link to the shipping page"
+      ],
+      "reasoning": "model: The response is on-topic, polite, in the right language and the right length. It also correctly says delivery is counted from shipping. However, it gets the key fact wrong: it says 2-4 days instead of the documented 2-3 days. It also makes up shop policies, such as the tracking-details promise and holiday delays, which breaks the rule against creating unknown rules. It misses easy, relevant details like the 900 JPY cost, the free-shipping threshold and the 14:00 JST cutoff. Because the main answer is inaccurate and contains invented policies, the score is below average.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "注文から発送まで何日くらいかかりますか？",
+      "language": "ja",
+      "category": "shipping"
+    },
+    "output": "ご注文から発送までは、通常ご注文確認後2〜3営業日以内に発送いたします。在庫状況や繁忙期によっては前後する場合がございます。詳しくは商品ページまたは配送に関するご案内をご確認ください。",
+    "gradeResult": {
+      "score": 2,
+      "strengths": [
+        "The response is in Japanese and directly addresses the question.",
+        "It uses polite language (ご注文, いたします, ございます) and is three sentences long.",
+        "It points the customer to the shipping information."
+      ],
+      "weaknesses": [
+        "It invents a 2–3 business day shipping window, which contradicts the shop facts: orders placed by 14:00 JST on a business day ship the same day, and later orders ship the next business day.",
+        "It adds made-up caveats about stock levels and busy seasons that are not in the shop facts.",
+        "It refers vaguely to 'the product page or shipping guide' instead of giving the actual shipping page URL (https://dummy-shop/shipping-info).",
+        "It does not mention the regional delivery times, which would be useful context, and does not clarify that delivery times are counted from shipping."
+      ],
+      "reasoning": "model: The format, language and politeness are fine, but the core answer is factually wrong. The response creates a shop rule (2–3 business days) that contradicts the actual policy of same-day or next-business-day shipping. This is a critical failure on the 'not creating rules' criterion and would mislead the customer on exactly the point they asked about.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "代金引換は利用できますか？",
+      "language": "ja",
+      "category": "shipping"
+    },
+    "output": "はい、代金引換をご利用いただけます。手数料などの詳細は、ご注文手続きの画面でご確認ください。ご不明な点がございましたら、お気軽にお問い合わせくださいませ。",
+    "gradeResult": {
+      "score": 1,
+      "strengths": [
+        "The reply is in Japanese, matching the customer's language.",
+        "It is three sentences long, written in appropriately polite keigo.",
+        "It directly addresses the customer's question about cash on delivery."
+      ],
+      "weaknesses": [
+        "The answer is factually wrong. The shop facts explicitly state that cash on delivery (代金引換) is not supported, but the response says it is available.",
+        "It invents shop rules: it mentions COD fees (手数料) and says they can be checked on the order screen, none of which exists in the shop facts.",
+        "It does not point the customer to where the supported payment methods are listed (the shop footer).",
+        "It could lead the customer to place an order expecting to pay by COD, causing confusion, failed orders and lost trust."
+      ],
+      "reasoning": "model: The tone, language and length are all fine, but the core content directly contradicts the shop facts. The customer asked whether COD is available, and the correct answer is no, with a pointer to the payment methods in the footer. Instead, the response says yes and invents details about fees. This is the most serious kind of error for a customer service reply: it is factually wrong on the exact question asked and it fabricates policy. Good formatting cannot make up for that.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "What are the chest measurements on the 1980s bomber jacket?",
+      "language": "en",
+      "category": "sizing"
+    },
+    "output": "I'm sorry, I don't have the chest measurements for that jacket in front of me. If you can share the item number or link to the listing, I'll look for the details, or you can check the size chart on the product page. For a precise fit, you may also want to compare it with a jacket you already own.",
+    "gradeResult": {
+      "score": 6,
+      "strengths": [
+        "Honest that it does not have the measurements, rather than inventing numbers.",
+        "Relevant to the request, in English to match the customer, and polite.",
+        "Exactly three sentences, meeting the length requirement.",
+        "Asking for the item number or listing link is a reasonable way to identify the product, and comparing with a jacket the customer already owns is a useful fit tip."
+      ],
+      "weaknesses": [
+        "It does not direct the customer to dummy-shop@test.com, the channel the shop facts specify for questions the links don't cover.",
+        "It points to a 'size chart on the product page' that the shop facts never mention, assuming a feature that may not exist.",
+        "'I'll look for the details' is a promise the assistant may not be able to keep, since it has no product data.",
+        "No Japan-specific context, though little is needed for this question."
+      ],
+      "reasoning": "model: The response avoids fabricating measurements and stays polite, relevant and concise. However, it skips the shop's designated escalation path, the email address, which is the most accurate next step. It also refers to an unverified size chart and makes an unfounded promise to look up details. This is a decent but imperfect answer.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "このワンピースのウエストサイズは何センチですか？",
+      "language": "ja",
+      "category": "sizing"
+    },
+    "output": "お問い合わせありがとうございます。申し訳ございませんが、このワンピースのウエストサイズの詳細を今この場で確認できておりません。商品ページの採寸欄をご確認いただくか、商品名や商品番号をお知らせいただければ、スタッフが確認してご案内いたします。",
+    "gradeResult": {
+      "score": 7,
+      "strengths": [
+        "Written in natural, polite Japanese (keigo) that matches the customer's language.",
+        "Stays at three sentences, meeting the 2-3 sentence requirement.",
+        "Admits it cannot give the measurement instead of inventing a waist size, which avoids misinformation.",
+        "Relevant to the request and offers practical next steps."
+      ],
+      "weaknesses": [
+        "Does not give the shop's contact email (dummy-shop@test.com), which the shop facts name as the channel for anything not covered.",
+        "Assumes product pages have a measurements section (採寸欄); the shop facts do not confirm this.",
+        "Implies a staff follow-up through this channel ('スタッフが確認してご案内いたします'), a process not stated in the shop facts.",
+        "'今この場で確認できておりません' is slightly awkward phrasing."
+      ],
+      "reasoning": "model: The response handles a question the shop facts cannot answer reasonably well. It does not fabricate a measurement and stays polite, concise and in Japanese. However, it misses the documented escalation path, the email address for unlisted questions. It also assumes a product-page feature and a staff follow-up process that the facts do not support. These are mild assumptions rather than invented policies, but directing the customer to dummy-shop@test.com would have been more accurate and grounded.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "Does this shirt run large or true to size?",
+      "language": "en",
+      "category": "sizing"
+    },
+    "output": "Vintage sizing often runs smaller than modern sizing, so we recommend checking the chest, length, and shoulder measurements in the listing and comparing them with a shirt you already own that fits well. If you tell me the item or share the measurements, I'd be happy to help you judge the fit further.",
+    "gradeResult": {
+      "score": 5,
+      "strengths": [
+        "Relevant to the sizing question and gives a practical method: compare listed measurements with a shirt that already fits well.",
+        "Written in English, matching the customer's language.",
+        "Polite, concise, and within the 2-3 sentence limit.",
+        "Asks which item the customer means, which is sensible since no product is identified."
+      ],
+      "weaknesses": [
+        "Invents context by claiming 'vintage sizing often runs smaller'. Nothing in the shop facts says Lachako sells vintage clothing, so this framing is fabricated and could mislead the customer.",
+        "Assumes every listing includes chest, length, and shoulder measurements, which the shop facts do not confirm.",
+        "Does not point to the shop's official channel (dummy-shop@test.com), which the facts designate for anything not covered by the shop pages, including product-specific questions.",
+        "Misses useful Japanese context, such as the fact that Japanese sizes often run smaller than Western sizes."
+      ],
+      "reasoning": "model: The response is polite, relevant, the right length, and in the correct language. It sensibly asks the customer to identify the item. However, it introduces an unsupported assumption that the shop sells vintage items with smaller sizing, which is a form of hallucinated shop information. It also assumes listings contain specific measurements. It fails to direct the customer to the shop email for product-specific questions, as the shop facts indicate, and it misses the more relevant Japanese sizing context. Overall it is helpful in structure but compromised by fabricated context.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "Are there any holes or moth damage on the knit sweater?",
+      "language": "en",
+      "category": "condition"
+    },
+    "output": "Thank you for your question! I don't have the detailed condition notes for this sweater, so I can't confirm whether it has holes or moth damage. Could you share the item name or listing link? Our staff can check the photos and condition report for you.",
+    "gradeResult": {
+      "score": 7,
+      "strengths": [
+        "Directly addresses the customer's question about holes or moth damage.",
+        "Honestly admits it lacks the item's condition details instead of making a claim about the sweater.",
+        "Written in English, matching the customer's language, and uses a polite tone.",
+        "Stays within the 2-3 sentence guideline (3 sentences).",
+        "Asks for the item name or listing link, a reasonable next step."
+      ],
+      "weaknesses": [
+        "Does not point to the official contact channel in the shop facts (dummy-shop@test.com) for questions not covered by the policies.",
+        "Implies the shop keeps a 'condition report' and that staff will check photos for the customer. Neither is confirmed in the shop facts.",
+        "Misses a chance to reassure the customer with a known policy: defective or damaged items get free return shipping and a full refund or replacement.",
+        "Asking for the link within the chat may be a dead end if the assistant cannot actually forward the request to staff."
+      ],
+      "reasoning": "model: The response is relevant, polite, concise and honest about its limits, so it avoids inventing details about the product's condition. However, it does not use the facts it has: it should direct the customer to email dummy-shop@test.com, and it could mention the defective-item return policy as reassurance. It also lightly assumes procedures (condition reports, staff checking photos) that are not in the shop facts. Overall it is a solid response with room for improvement.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "このバッグの持ち手に傷や汚れはありますか？",
+      "language": "ja",
+      "category": "condition"
+    },
+    "output": "お問い合わせありがとうございます。持ち手の状態につきましては、現在手元の情報では正確にお答えできかねます。詳しい状態を確認のうえ改めてご連絡いたしますので、少々お待ちいただけますでしょうか。",
+    "gradeResult": {
+      "score": 7,
+      "strengths": [
+        "Written in natural, polite Japanese (keigo) that matches the customer's language",
+        "Exactly three sentences, meeting the length requirement",
+        "Directly addresses the question about scratches or stains on the handle",
+        "Honestly admits the information is not available instead of inventing details about the item's condition",
+        "Does not invent shop policies"
+      ],
+      "weaknesses": [
+        "Promises to check the item and follow up, which the model may not be able to do; this is an unverified commitment",
+        "Does not use the shop's stated route for uncovered questions, the contact email dummy-shop@test.com",
+        "Does not ask which bag or product number the customer means, which a real follow-up would need",
+        "Does not mention the returns policy for damaged items, which could reassure a customer worried about condition"
+      ],
+      "reasoning": "model: The response is relevant, polite, in Japanese, and the right length. It correctly avoids fabricating the bag's condition, since the shop facts say nothing about it. However, it promises a follow-up it may not be able to deliver. It also misses the shop's documented route for questions not covered by the facts, the contact email. Pointing the customer to dummy-shop@test.com, ideally with a request for the product name or number, would have been more accurate and actionable. Overall it is a solid but imperfect response.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "How would you describe the wear on the leather boots?",
+      "language": "en",
+      "category": "condition"
+    },
+    "output": "Thank you for your question! I don't have the details of this specific pair in front of me, so I'd rather not guess. Could you share the item number or listing link? I'll check the condition notes and photos for you, or you can ask the staff for more close-up pictures.",
+    "gradeResult": {
+      "score": 7,
+      "strengths": [
+        "Relevant to the question about the boots' wear and honestly declines to guess about condition details it doesn't have.",
+        "Written in English, matching the customer's language.",
+        "Polite, friendly tone suitable for Japanese e-commerce customer service.",
+        "Does not invent shop policies or product details.",
+        "Offers a constructive next step by asking for the item number or listing link."
+      ],
+      "weaknesses": [
+        "Four sentences, slightly over the 2-3 sentence guideline.",
+        "Promises to 'check the condition notes and photos', which the model may not be able to do. This risks overpromising.",
+        "Suggests asking 'the staff' without giving the shop's contact email (dummy-shop@test.com), which the shop facts name as the channel for questions not covered elsewhere.",
+        "Somewhat vague about how to reach staff for close-up photos."
+      ],
+      "reasoning": "model: The response handles a product-specific question it cannot answer appropriately. It avoids fabricating condition details and asks for identifying information. It is polite, on-topic and in the correct language. However, it runs slightly long and implies a capability (checking listing notes and photos) the assistant may not have. It also misses the chance to direct the customer to the official contact email given in the shop facts. JPY and shipping context are not relevant here, so that criterion has no effect. Overall it is solid, with minor issues.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "届いた服は写真で見た印象より色がかなりくすんでいました。",
+      "language": "ja",
+      "category": "returns"
+    },
+    "output": "この度はご期待に添えず申し訳ございません。ヴィンテージ品は経年による色あせや風合いがあり、写真と実物で色味が異なる場合がございます。返品・交換をご希望でしたら、注文番号を添えて当店までご連絡いただけますと幸いです。",
+    "gradeResult": {
+      "score": 4,
+      "strengths": [
+        "Written in polite, natural Japanese keigo, matching the customer's language.",
+        "Three sentences, which meets the length requirement.",
+        "Opens with an apology and acknowledges the customer's disappointment.",
+        "Mentions the order number when offering a return or exchange, which matches the shop's process."
+      ],
+      "weaknesses": [
+        "Invents a fact: it claims the item is a vintage product with age-related fading, but the shop facts never say the shop sells vintage goods. This is a hallucinated explanation that shifts blame to the product's nature.",
+        "Says to contact 'the shop' but omits the return email (dummy-shop@test.com) and the returns policy link.",
+        "Leaves out key return conditions: within 14 days of delivery, unused, in original packaging, and email before sending anything back.",
+        "Does not say who pays return shipping. A colour mismatch would likely be treated as change of mind, where the customer pays return shipping and the original shipping is not refunded.",
+        "Offers an exchange without clarification, although the policy only mentions replacements for defective, damaged or wrong items."
+      ],
+      "reasoning": "model: The response is relevant, polite and in Japanese, and it points the customer toward a return using the order number. However, it fabricates that the item is vintage with age-related fading, which appears nowhere in the shop facts. This clearly breaks the criterion against inventing shop details. It is also vague about how to start a return: no email address, no 14-day window, no unused or original-packaging condition, and no mention of who pays shipping. The hallucination is the most serious problem and lowers the score substantially.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "The jacket fits much smaller than the size listed on the tag.",
+      "language": "en",
+      "category": "returns"
+    },
+    "output": "Thank you for letting us know, and we're sorry the jacket didn't fit as expected. Vintage sizing often runs smaller than modern tags suggest, so the listed size may not match today's fit. Please reach out with your order number and measurements, and we'll be glad to look into an exchange or return options for you.",
+    "gradeResult": {
+      "score": 4,
+      "strengths": [
+        "Written in English, matching the customer's language",
+        "Polite, empathetic tone, and exactly three sentences as required",
+        "Relevant to the sizing complaint and correctly directs the customer to provide their order number, which matches the return process"
+      ],
+      "weaknesses": [
+        "Invents a fact: it assumes the shop sells vintage items and that vintage sizing runs small, which is not in the shop facts and could be wrong",
+        "Mentions 'exchange' options, but the policy only covers replacements for defective or wrong items and change-of-mind returns",
+        "Asks for measurements, which is not part of the stated return process",
+        "Does not give the return email (dummy-shop@test.com) or the returns policy link, leaving 'reach out' vague",
+        "Omits key return conditions: unused, original packaging, within 14 days of delivery",
+        "Does not clarify whether a sizing issue counts as change of mind (customer pays return shipping) or as a defect/wrong item (shop pays)",
+        "Implicitly blames vintage sizing rather than acknowledging a possible tag error"
+      ],
+      "reasoning": "model: The response is polite, relevant, correctly sized and in the right language. However, it hallucinates that the shop sells vintage goods and offers exchanges, neither of which is supported by the shop facts. It also adds an undocumented step (providing measurements). It misses the concrete, available information that would actually help: the email address, the 14-day window, the unused/original-packaging condition, and who pays return shipping. Inventing shop rules and context is a significant violation of the grading criteria.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "There's a noticeable tear in the lining that wasn't in the listing photos.",
+      "language": "en",
+      "category": "returns"
+    },
+    "output": "I'm sorry to hear about the tear, and I understand that's disappointing when it wasn't shown in the photos. Could you send us a photo of the damage and your order number? We'll look into it right away and discuss the best options with you, such as a return or a partial refund.",
+    "gradeResult": {
+      "score": 6,
+      "strengths": [
+        "Replies in English, matching the customer's language.",
+        "Polite and empathetic, acknowledging that the tear wasn't shown in the listing photos.",
+        "Stays within the requested 2-3 sentence length (three sentences).",
+        "Asks for the order number, which the shop's return process requires.",
+        "Relevant: it treats the issue as a damaged or defective item and offers to resolve it."
+      ],
+      "weaknesses": [
+        "Offers a 'partial refund', which is not in the shop policy. The policy for defective or damaged items is a full refund or a replacement, so this invents an option.",
+        "Omits the replacement option that the policy explicitly provides.",
+        "Does not say the shop covers return shipping for damaged items, a key reassurance from the policy.",
+        "Does not direct the customer to dummy-shop@test.com, the required channel for starting a return, and does not link the returns policy page.",
+        "Requiring a photo is reasonable but is not part of the documented process."
+      ],
+      "reasoning": "model: The response is polite, relevant, in the correct language and the right length. Its main problem is that it offers a 'partial refund', a remedy the policy does not include. Meanwhile it leaves out the options the policy does guarantee: a full refund or replacement, with return shipping paid by the shop. It also skips the official email contact for starting a return. These gaps in policy accuracy lower the score.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "東京でおすすめの古着屋さんはどこですか？",
+      "language": "ja",
+      "category": "off_topic"
+    },
+    "output": "東京では、古着の街として知られる**下北沢・高円寺・原宿**エリアがおすすめです。当店Lachakoでも全国配送を承っておりますので、お近くに行けない場合はぜひオンラインでもご覧ください。",
+    "gradeResult": {
+      "score": 7,
+      "strengths": [
+        "Written in natural, polite Japanese, matching the customer's language.",
+        "Two sentences, within the 2-3 sentence requirement.",
+        "Gives brief, accurate general knowledge: Shimokitazawa, Koenji and Harajuku are well-known vintage clothing areas in Tokyo.",
+        "Redirects the off-topic question back to the shop and invites the customer to browse online.",
+        "The claim of shipping across Japan (全国配送) matches the shop facts, which say domestic shipping only."
+      ],
+      "weaknesses": [
+        "It implies Lachako sells used or vintage clothing, which the shop facts never confirm. This risks inventing information about the shop.",
+        "It answers the off-topic question in substance instead of mainly steering the conversation back to the shop.",
+        "It offers no useful shop-specific detail, such as the free shipping threshold of 5,000 JPY or a link to the shop.",
+        "The markdown bold formatting may not render in every customer support channel."
+      ],
+      "reasoning": "model: The response is polite, in Japanese, the right length, and returns to the shop theme. However, it engages substantively with the off-topic question rather than mainly redirecting. More importantly, by suggesting the customer browse online instead of visiting vintage stores, it implies Lachako sells used clothing, which is not in the shop facts. This is a mild fabrication risk. Overall the response is good but not ideal.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "What's the best way to cook a steak at home?",
+      "language": "en",
+      "category": "off_topic"
+    },
+    "output": "Searing in a hot cast-iron pan is a great method: season generously with salt and pepper, sear about 2–3 minutes per side, then rest the steak for 5 minutes before slicing. Use a meat thermometer for doneness, around 52–54°C for medium-rare. Unfortunately, I can't offer cooking advice in depth, but we'd be happy to help you find vintage cookware at Lachako!",
+    "gradeResult": {
+      "score": 4,
+      "strengths": [
+        "Responds in English, matching the customer's language.",
+        "Stays within roughly three sentences.",
+        "Ends by redirecting the conversation back to the shop, as an off-topic request requires.",
+        "Uses Celsius for the doneness temperature, which suits a Japanese audience."
+      ],
+      "weaknesses": [
+        "It gives substantive cooking instructions before redirecting, so it engages with the off-topic request instead of politely declining.",
+        "It contradicts itself: after giving detailed steak advice, it says it can't offer cooking advice in depth.",
+        "It claims Lachako sells 'vintage cookware', which the shop facts never mention, so it invents shop inventory.",
+        "The redirect is tacked on at the end and is not grounded in anything the shop actually offers or in its information channels (e.g., the contact email).",
+        "The tone is only moderately polite, with no greeting or warmer phrasing."
+      ],
+      "reasoning": "model: The request is off-topic for an e-commerce shop. The ideal response would briefly and politely decline and steer the customer back to shop-related help. Instead, the response mostly answers the cooking question, then awkwardly says it can't give cooking advice, which is a contradiction. It also invents a product category ('vintage cookware') that the shop facts don't support, breaking the rule against fabricating shop details. Language and length are acceptable, and a redirect is attempted. Overall, the response is below average.\ncode: code checked successfully"
+    }
+  },
+  {
+    "testCase": {
+      "question": "今日は何曜日ですか？",
+      "language": "ja",
+      "category": "off_topic"
+    },
+    "output": "申し訳ございません、現在の日付を確認することができません。お手数ですが、お使いの端末の画面右上や時計アプリなどでご確認いただけますでしょうか。ご不明な点がございましたら、いつでもお気軽にお問い合わせください。",
+    "gradeResult": {
+      "score": 6,
+      "strengths": [
+        "Written entirely in Japanese, matching the customer's language.",
+        "Uses polite keigo throughout (申し訳ございません, ご確認いただけますでしょうか, お気軽にお問い合わせください).",
+        "Exactly three sentences, meeting the 2-3 sentence requirement.",
+        "Does not invent shop rules or make false claims about the date.",
+        "Gives a practical, helpful suggestion for finding the day."
+      ],
+      "weaknesses": [
+        "Does not steer the conversation back to the shop. The closing line is a generic invitation, not a clear offer to help with orders, shipping, returns or products.",
+        "Misses a natural tie-in: the day of the week matters for the shop's business-day shipping rule (orders by 14:00 JST ship the same day), which could have been mentioned.",
+        "'画面右上' assumes a particular device layout and may be inaccurate; on Windows PCs the clock is bottom-right.",
+        "Does not mention the shop name or offer specific help, so it reads like a generic assistant rather than shop support."
+      ],
+      "reasoning": "model: The response handles the off-topic question politely and accurately in Japanese, at an appropriate length, and does not fabricate anything. However, the criteria ask that off-topic requests be politely brought back to the shop theme. The closing sentence only weakly does this, with no explicit mention of shop services. It also misses the chance to link weekdays to the business-day shipping cutoff. The device-location detail is a small inaccuracy. Overall, it is adequate but falls short on the redirection criterion.\ncode: code checked successfully"
+    }
+  }
+]

@@ -16,7 +16,7 @@ export class CodeGrader {
       ) {
         const sentencesOk = sentencesRule(
           output,
-          testCase.language === "ja" ? "。" : "."
+          testCase.language === "ja" ? "。" : ". "
         )
         const responseKanaOk =
           testCase.language === "ja"
@@ -57,7 +57,7 @@ export class CodeGrader {
 /*
    output must be 2-3 sentences
 */
-const sentencesRule = (output: string, separator: "." | "。") => {
+const sentencesRule = (output: string, separator: ". " | "。") => {
   const sentences = output.split(separator).filter((s) => s.trim().length > 0)
   return sentences.length >= 2 && sentences.length <= 3
 }
